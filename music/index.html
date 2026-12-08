@@ -76,7 +76,7 @@ const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&
 let L=/^ja\b/i.test(navigator.language||'ja')?'ja':'en';try{const s=localStorage.getItem('tc-lang');if(s)L=s}catch(e){}
 const W={ja:{lb:'English',lead:'作詞AKIHIROの言葉に、名義ごとに違う音を付けて配信しています。気になるジャケットを選ぶと、その場でアルバムを聴けます。',hint:'Spotifyにログインしていない場合は、各曲30秒の試聴になります。',al:n=>`アルバム ${n}枚`,tr:n=>`${n}曲`,more:'ほかの配信サービス',close:'閉じる'},en:{lb:'日本語',lead:'Lyricist AKIHIRO writes the words; each project gives them its own sound. Pick a cover to listen to the album right here.',hint:'Without a Spotify login, each track plays as a 30-second preview.',al:n=>`${n} album${n>1?'s':''}`,tr:n=>`${n} tracks`,more:'Other services',close:'Close'}};
 const title=a=>L==='en'?a.en:(a.ja||a.en), sub=a=>L==='ja'&&a.ja&&a.ja!==a.en?a.en:'';
-const GN={'1000175':'Kisslips (きすりっぷ)','957540':'TONE TSUKITANI (月谷トヲン)'};const gname=g=>L==='en'&&GN[g.id]||g.name;
+const gname=g=>g.name;
 let nA=Object.keys(C.albums).length;
 function render(){const w=W[L];document.documentElement.lang=L;$('#lb').textContent=w.lb;$('#lead').textContent=w.lead;$('#hint').textContent=w.hint;$('#dx').setAttribute('aria-label',w.close);
 $('#count').textContent=w.al(nA);
