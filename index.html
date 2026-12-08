@@ -134,12 +134,12 @@ nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--coral)}
 </div></section>
 
 <section class="band sec" id="books"><div class="wrap">
-  <div class="head"><h2>Books</h2><span class="ja"><span class="j">本 — 詞・エッセイ・小説・詩</span><span class="e">Lyrics, essays, fiction and poetry</span></span></div>
+  <div class="head"><h2>Books</h2><a class="btn" href="books/" style="margin-left:auto"><span class="j">全ての本を見る</span><span class="e">All books</span></a><span class="ja"><span class="j">本 — 詞・エッセイ・小説・詩</span><span class="e">Lyrics, essays, fiction and poetry</span></span></div>
   <div class="grid">
     <div class="card"><h3><span class="j">作詞作品集</span><span class="e">Lyrics</span></h3><div class="who">AKIHIRO · Kindle</div><p><span class="j">『AJA BY QUBIES』。1ページ1曲、曲へのリンク付き。</span><span class="e">“AJA BY QUBIES” — one song per page, each linked to the recording.</span></p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/s?k=AJA+BY+QUBIES&amp;i=digital-text">Amazon</a></div></div>
     <div class="card"><h3><span class="j">エッセイ</span><span class="e">Essays</span></h3><div class="who"><span class="j">秋ひろし</span><span class="e">秋ひろし</span></div><p><span class="j">『AIハラ』『うちのコメジルシ』『百億光年の屈折』など。</span><span class="e">Short essays on everyday life and making things.</span></p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/s?k=%E7%A7%8B%E3%81%B2%E3%82%8D%E3%81%97&amp;i=digital-text">Amazon</a></div></div>
     <div class="card"><h3><span class="j">小説</span><span class="e">Fiction</span></h3><div class="who"><span class="j">月谷十音</span><span class="e">月谷十音</span></div><p><span class="j">純文学の小説。</span><span class="e">Literary fiction.</span></p><div class="btns"><a class="btn soon" href="#"><span class="j">準備中</span><span class="e">Coming soon</span></a></div></div>
-    <div class="card"><h3><span class="j">詩</span><span class="e">Poetry</span></h3><div class="who"><span class="j">弥栄そしじ / ほのりやっぽ</span><span class="e">Soshiji Iyasaka / Honori Yappo</span></div><p><span class="j">現代詩と、詩と絵の作品。</span><span class="e">Contemporary poems, and poems with pictures.</span></p><div class="btns"><a class="btn soon" href="#"><span class="j">準備中</span><span class="e">Coming soon</span></a></div></div>
+    <div class="card"><h3><span class="j">詩</span><span class="e">Poetry</span></h3><div class="who"><span class="j">弥栄そしじ / ほのりやっぽ</span><span class="e">Soshiji Iyasaka / Honori Yappo</span></div><p><span class="j">現代詩集『ハイ: LUNGS』は8か国語で発表。詩と絵の作品も準備中。</span><span class="e">The poetry collection “LUNGS” is out in eight languages. Poems with pictures are on the way.</span></p><div class="btns"><a class="btn" href="books/#soshiji"><span class="j">詩集を見る</span><span class="e">See the poetry</span></a></div></div>
   </div>
 </div></section>
 
@@ -183,8 +183,8 @@ const S={
   sid:{say:'SONIC INSPIRED DRIVERSは、ジャズ／フュージョンの大編成サウンド。これまでで一番よく聴かれている名義です。<a href="music/#g1045888">アルバムを聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
   qub:{say:'QUBIESは、言葉をイメージのモンタージュとして組む「キュビスムの歌」。一つの言葉に、いくつもの意味が同時に響きます。<a href="music/#g1102750">アルバムを聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
   kis:{say:'きすりっぷは、シティポップの混声グループです。<a href="music/#g1000175">アルバムを聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
-  photo:{say:'写真は、構図だけで語るミニマリズムが中心です。カラー、モノクロ、横長の写真を大きく見せるシリーズなどを、Kindleの写真集で発表しています。',opts:[['写真集を見る','#photo'],['最初に戻る','menu']]},
-  books:{say:'本は、作詞集・エッセイ・小説・詩と、名前を使い分けて書いています。作詞集はAKIHIRO、エッセイは秋ひろしです。',opts:[['本の一覧へ','#books'],['最初に戻る','menu']]},
+  photo:{say:'写真は、構図だけで語るミニマリズムが中心です。カラー、モノクロ、横長の写真を大きく見せるシリーズなどを、Kindleの写真集で発表しています。',opts:[['写真集を表紙で見る','books/#tone'],['写真の欄へ','#photo'],['最初に戻る','menu']]},
+  books:{say:'本は、作詞集・エッセイ・小説・詩と、名前を使い分けて書いています。作詞集はAKIHIRO、エッセイは秋ひろしです。',opts:[['本を表紙で一覧','books/'],['本の欄へ','#books'],['最初に戻る','menu']]},
   video:{say:'映像はまだ始まったばかりで、これから増やしていく予定です。第一弾は、レコードの上を小さな人形のサーファーが波乗りするミュージックビデオ「Surfin\' Jukebox」。公開まで、もう少しお待ちください。',opts:[['音楽を聴いてみる','music'],['最初に戻る','menu']]},
   academic:{say:'研究では、素数・π・テロメアの関係や、植物を足場にしたオルガノイドの仮説などを、論文として公開しています。',opts:[['論文の一覧へ','#academic'],['最初に戻る','menu']]}
 };
@@ -197,8 +197,8 @@ const E={
   sid:{say:'SONIC INSPIRED DRIVERS is a jazz / fusion big-band sound — the most-listened of all the projects. <a href="music/#g1045888">Listen to the albums</a>',opts:[['Other groups','music'],['Back to start','menu']]},
   qub:{say:'QUBIES makes “cubist songs”: words set as a montage of images, so several meanings sound at once. <a href="music/#g1102750">Listen to the albums</a>',opts:[['Other groups','music'],['Back to start','menu']]},
   kis:{say:'Kisslips (きすりっぷ) is a mixed-voice city pop group. <a href="music/#g1000175">Listen to the albums</a>',opts:[['Other groups','music'],['Back to start','menu']]},
-  photo:{say:'The photographs are mostly minimalist — composition doing all the talking. Color, black-and-white and wide-format series are published as Kindle photo books.',opts:[['See the photo books','#photo'],['Back to start','menu']]},
-  books:{say:'Lyrics, essays, fiction and poetry, each written under its own name. The lyrics book is by AKIHIRO.',opts:[['See the books','#books'],['Back to start','menu']]},
+  photo:{say:'The photographs are mostly minimalist — composition doing all the talking. Color, black-and-white and wide-format series are published as Kindle photo books.',opts:[['Photo books by cover','books/#tone'],['See the photo section','#photo'],['Back to start','menu']]},
+  books:{say:'Lyrics, essays, fiction and poetry, each written under its own name. The lyrics book is by AKIHIRO.',opts:[['All books by cover','books/'],['See the books','#books'],['Back to start','menu']]},
   video:{say:'Video has only just begun, and more is on the way. The first is “Surfin\' Jukebox”, a music video in which a tiny toy surfer rides a spinning record. Coming soon.',opts:[['Listen to the music','music'],['Back to start','menu']]},
   academic:{say:'Research papers on primes, π and telomeres, and a hypothesis about growing organoids on plant scaffolds, among others.',opts:[['See the papers','#academic'],['Back to start','menu']]}
 };

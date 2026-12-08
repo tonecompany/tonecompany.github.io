@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOOKS — TONE COMPANY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#071c22;--ink:#e6f2f2;--sea:#0d4a57;--deep:#072f38;--coral:#ff6a55;--mute:#9db6ba;--line:#1d3c44;--card:#0c2830;--aqua:#5fc1c4}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif}
+h1,h2,h3{font-family:Unbounded,"Zen Kaku Gothic New",sans-serif;line-height:1.1;margin:0}
+a{color:inherit}
+html{scroll-padding-top:120px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+header{background:linear-gradient(180deg,#0d4a57,#072f38);padding:28px 0 22px}
+header .top{display:flex;align-items:center;gap:12px;font-size:14px}
+header .top a{text-decoration:none;opacity:.8}
+header .top img{height:28px;background:#eef8f6;border-radius:50%;padding:2px 6px}
+header h1{font-size:clamp(34px,7vw,64px);margin:20px 0 8px}
+header p{margin:0;opacity:.85;max-width:38em}
+.count{margin-top:10px;font-size:14px;color:var(--aqua)}
+nav{position:sticky;top:0;z-index:5;background:rgba(7,28,34,.94);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+nav a{flex:none;min-height:40px;display:inline-flex;align-items:center;padding:0 16px;border-radius:999px;border:1.5px solid var(--aqua);text-decoration:none;font-size:14px;font-weight:700;white-space:nowrap}
+nav a:hover,nav a:focus-visible,nav a.on{background:var(--coral);border-color:var(--coral);color:#fff;outline:none}
+section{padding:38px 0 10px}
+.ghead{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-bottom:16px}
+.ghead h2{font-size:clamp(22px,3.4vw,32px)}
+.ghead span{color:var(--mute);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:18px 16px}
+.alb{background:none;border:0;padding:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.alb img{width:100%;aspect-ratio:2/3;object-fit:cover;background:#123;display:block;border-radius:10px;box-shadow:0 4px 18px rgba(0,0,0,.35);transition:transform .2s}
+.alb:hover img,.alb:focus-visible img{transform:translateY(-3px)}
+.alb:focus-visible{outline:2px solid var(--coral);outline-offset:4px;border-radius:10px}
+.alb b{display:block;font-size:14px;line-height:1.35;margin-top:8px}
+.alb small{color:var(--mute);font-size:12px}
+.alb{text-decoration:none;display:block}
+.tag{display:inline-block;font-size:11px;font-weight:700;color:var(--deep);background:var(--aqua);border-radius:999px;padding:1px 8px;margin-top:6px}
+h3.sh{font-size:15px;margin:26px 0 4px;color:var(--aqua)}
+.shn{color:var(--mute);font-size:13px;margin:0 0 14px;max-width:44em}
+footer{margin-top:50px;background:#041e24;color:var(--mute);font-size:13px;padding:18px;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="top"><a href="../"><img src="../logo.png" alt=""></a><a href="../">TONE COMPANY</a><a href="../music/" style="margin-left:auto">MUSIC</a><button type="button" id="lb" style="min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #5fc1c4;background:none;color:inherit;font:inherit;font-size:13px;font-weight:700;cursor:pointer"></button></div>
+  <h1>BOOKS</h1>
+  <p id="lead"></p>
+  <div class="count" id="count"></div>
+</div></header>
+<nav aria-label="名義"><div class="wrap" id="chips"></div></nav>
+<main class="wrap" id="main"></main>
+<footer>© 2026 TONE COMPANY / トヲンCOMPANY</footer>
+<script>
+const G=[{"id":"soshiji","name":"弥栄そしじ","en":"SOSHIJI IYASAKA","dj":"現代詩・物語","de":"Poetry and stories","shelves":[{"j":"ハイ / LUNGS — 各国語版","e":"LUNGS — in eight languages","nj":"『萎んだ雲』と『肋の牢』を一冊にした現代詩集。「ハイ」は呼吸する臓器の「肺」。","ne":"Two collections, 萎んだ雲 and 肋の牢, gathered into one book of contemporary poems — named for the lungs that breathe.","books":[{"a":"B0GXSTKK6N","ja":"ハイ: LUNGS","en":"HAI: LUNGS","tj":"日本語","te":"Japanese","img":"https://m.media-amazon.com/images/I/51CzaHes+GL._SL400_.jpg"},{"a":"B0GX2YNY63","ja":"LUNGS: 肺","en":"LUNGS","tj":"英語","te":"English","img":"https://m.media-amazon.com/images/I/51KNxzpaf5L._SL400_.jpg"},{"a":"B0GX33RYD1","ja":"POUMONS: 肺","en":"POUMONS","tj":"フランス語","te":"French","img":"https://m.media-amazon.com/images/I/51U-c+dtroL._SL400_.jpg"},{"a":"B0GX33SH73","ja":"POLMONI: 肺","en":"POLMONI","tj":"イタリア語","te":"Italian","img":"https://m.media-amazon.com/images/I/51Z46hHC9+L._SL400_.jpg"},{"a":"B0GXX9HC7H","ja":"LUNGEN: 肺","en":"LUNGEN","tj":"ドイツ語","te":"German","img":"https://m.media-amazon.com/images/I/51OzFRSvoEL._SL400_.jpg"},{"a":"B0GX3131LZ","ja":"PULMONES: 肺","en":"PULMONES","tj":"スペイン語","te":"Spanish","img":"https://m.media-amazon.com/images/I/51sErKQmj+L._SL400_.jpg"},{"a":"B0GX32TWW8","ja":"PULMÕES: 肺","en":"PULMÕES","tj":"ポルトガル語","te":"Portuguese","img":"https://m.media-amazon.com/images/I/51dzL3kPBAL._SL400_.jpg"},{"a":"B0GX2Z7YMJ","ja":"LONGEN: 肺","en":"LONGEN","tj":"オランダ語","te":"Dutch","img":"https://m.media-amazon.com/images/I/511JuI+DofL._SL400_.jpg"}]},{"j":"詩集・物語","e":"Poems and stories","books":[{"a":"B0GX2TMRPY","ja":"萎んだ雲","en":"萎んだ雲","tj":"日本語","te":"Japanese","img":"https://m.media-amazon.com/images/I/616Ylfm9fwL._SL400_.jpg"},{"a":"B0GX34MLWJ","ja":"肋の牢","en":"肋の牢","tj":"日本語","te":"Japanese","img":"https://m.media-amazon.com/images/I/61zyfw4j4DL._SL400_.jpg"},{"a":"B0GYQ6DXB8","ja":"セレネ AI STORY","en":"SELENE: AI STORY","tj":"日本語","te":"Japanese","img":"https://m.media-amazon.com/images/I/81rRwZ6Z56L._SL400_.jpg"},{"a":"B0H2SJ121K","ja":"SELENE: セレネ (AI STORY Book 1)","en":"SELENE (AI STORY Book 1)","tj":"英語","te":"English","img":"https://m.media-amazon.com/images/I/71BPT4scqVL._SL400_.jpg"}]}]},{"id":"akihiro","name":"AKIHIRO","en":"AKIHIRO","dj":"作詞作品集","de":"Lyrics","shelves":[{"j":"","e":"","books":[{"a":"B0GZMZTPXV","ja":"AJA BY QUBIES — AKIHIRO 作詞作品集","en":"AJA BY QUBIES — Lyrics by AKIHIRO","tj":"","te":"","img":"https://m.media-amazon.com/images/I/71qk1Z0fAkL._SL400_.jpg"}]}]},{"id":"aki","name":"秋ひろし","en":"秋ひろし","dj":"エッセイ","de":"Essays","shelves":[{"j":"","e":"","books":[{"a":"B0GYNY2JK9","ja":"AI ハラ","en":"AI ハラ","tj":"","te":"","img":"https://m.media-amazon.com/images/I/81EQmJU1iRL._SL400_.jpg"},{"a":"B0GZDFFS13","ja":"反面AI","en":"反面AI","tj":"","te":"","img":"https://m.media-amazon.com/images/I/81kxiE9GNYL._SL400_.jpg"},{"a":"B0GYX5DCXB","ja":"100億光年の屈折","en":"100億光年の屈折","tj":"","te":"","img":"https://m.media-amazon.com/images/I/819VeZxyaML._SL400_.jpg"},{"a":"B0GX2WNH6Z","ja":"うちのコメジルシ","en":"うちのコメジルシ","tj":"","te":"","img":"https://m.media-amazon.com/images/I/61ZCOb6bTpL._SL400_.jpg"}]}]},{"id":"tone","name":"月谷トヲン","en":"TONE TSUKITANI","dj":"写真集","de":"Photo books","shelves":[{"j":"日本版","e":"Japanese editions","books":[{"a":"B0H6SHKTJ5","ja":"MINIMALISM PHOTO COLLECTION","en":"MINIMALISM PHOTO COLLECTION","tj":"カラー","te":"Color","img":"https://m.media-amazon.com/images/I/71jZuTqCZ1L._SL400_.jpg"},{"a":"B0H2GF2NJR","ja":"B&W MINIMALISM PHOTO COLLECTION","en":"B&W MINIMALISM PHOTO COLLECTION","tj":"モノクロ","te":"B&W","img":"https://m.media-amazon.com/images/I/61g+fg++rSL._SL400_.jpg"},{"a":"B0H9TZZCFR","ja":"HORIZONTAL MINIMALISM PHOTO COLLECTION","en":"HORIZONTAL MINIMALISM PHOTO COLLECTION","tj":"横長","te":"Landscape","img":"https://m.media-amazon.com/images/I/81S9Qgp599L._SL400_.jpg"},{"a":"B0H1M3SHRD","ja":"ABSTRACT PHOTO COLLECTION","en":"ABSTRACT PHOTO COLLECTION","tj":"抽象","te":"Abstract","img":"https://m.media-amazon.com/images/I/91h2pKie3mL._SL400_.jpg"}]},{"j":"英語版","e":"English editions","books":[{"a":"B0H7P6QK68","ja":"MINIMALISM PHOTO COLLECTION","en":"MINIMALISM PHOTO COLLECTION","tj":"英語","te":"English","img":"https://m.media-amazon.com/images/I/71++iNK36SL._SL400_.jpg"},{"a":"B0H2LYZ4K7","ja":"ABSTRACT PHOTO COLLECTION","en":"ABSTRACT PHOTO COLLECTION","tj":"英語","te":"English","img":"https://m.media-amazon.com/images/I/91bk673eeSL._SL400_.jpg"}]}]}];
+const $=s=>document.querySelector(s), esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let L=/^ja\b/i.test(navigator.language||'ja')?'ja':'en';try{const s=localStorage.getItem('tc-lang');if(s)L=s}catch(e){}
+const W={ja:{lb:'English',lead:'名義ごとに、Kindleで発表した本を並べています。表紙を押すとAmazonのページが開きます。',n:n=>`${n}冊`},en:{lb:'日本語',lead:'Every Kindle book, arranged by pen name. Tap a cover to open it on Amazon.',n:n=>`${n} book${n>1?'s':''}`}};
+const cnt=g=>g.shelves.reduce((n,s)=>n+s.books.length,0);
+function render(){const w=W[L],E=L==='en';document.documentElement.lang=L;$('#lb').textContent=w.lb;$('#lead').textContent=w.lead;
+$('#count').textContent=w.n(G.reduce((n,g)=>n+cnt(g),0));
+$('#chips').innerHTML=G.map(g=>`<a href="#${g.id}">${esc(E?g.en:g.name)}</a>`).join('');
+$('#main').innerHTML=G.map(g=>`<section id="${g.id}"><div class="ghead"><h2>${esc(E?g.en:g.name)}</h2><span>${esc(E?g.de:g.dj)} ・ ${w.n(cnt(g))}</span></div>
+${g.shelves.map(s=>`${(E?s.e:s.j)?`<h3 class="sh">${esc(E?s.e:s.j)}</h3>`:''}${s.nj?`<p class="shn">${esc(E?s.ne:s.nj)}</p>`:''}<div class="grid">${s.books.map(b=>`<a class="alb" href="https://www.amazon.co.jp/dp/${b.a}" target="_blank" rel="noopener"><img src="${b.img}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${esc(E?b.en:b.ja)}</b>${(E?b.te:b.tj)?`<span class="tag">${esc(E?b.te:b.tj)}</span>`:''}</a>`).join('')}</div>`).join('')}
+</section>`).join('');
+document.querySelectorAll('section').forEach(s=>io.observe(s));}
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+render();
+$('#lb').onclick=()=>{L=L==='en'?'ja':'en';try{localStorage.setItem('tc-lang',L)}catch(e){}render()};
+</script>
+</body>
+</html>
