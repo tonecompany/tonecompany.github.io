@@ -203,7 +203,7 @@ const E={
   academic:{say:'Research papers on primes, π and telomeres, and a hypothesis about growing organoids on plant scaffolds, among others.',opts:[['See the papers','#academic'],['Back to start','menu']]}
 };
 const log=document.getElementById('log'),opts=document.getElementById('opts');
-let L='ja';try{if(localStorage.getItem('tc-lang')==='en')L='en'}catch(e){}
+let L=/^ja\b/i.test(navigator.language||'ja')?'ja':'en';try{const s=localStorage.getItem('tc-lang');if(s)L=s}catch(e){}
 const D=()=>L==='en'?E:S;
 const add=(h,c)=>{const d=document.createElement('div');d.className='msg '+c;if(c==='u')d.textContent=h;else d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight};
 const go=k=>{const s=D()[k];add(s.say,'g');opts.innerHTML='';s.opts.forEach(([l,t])=>{const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=l;b.addEventListener('click',()=>{add(l,'u');if(t.includes('/')){location.href=t}else if(t[0]==='#'){document.querySelector(t).scrollIntoView();go('menu')}else go(t)});opts.appendChild(b)})};
