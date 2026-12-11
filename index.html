@@ -4,22 +4,225 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TONE COMPANY</title>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Zen+Kaku+Gothic+New:wght@400&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:linear-gradient(180deg,#0d4a57,#072f38);color:#eaf6f5;font-family:"Zen Kaku Gothic New",sans-serif;text-align:center}
-.card{padding:32px 20px}
-.logo{background:#f4fbfa;border-radius:18px;padding:10px 14px;display:inline-block}
-.logo img{height:120px;display:block}
-h1{font-family:Unbounded,sans-serif;font-size:clamp(30px,7vw,52px);margin:24px 0 8px;line-height:1.05}
-p{margin:6px 0;opacity:.85}
+/* VOICE: 静かで品のある個人レーベル。作品が主役
+   IDEA: 海の底のレーベル — タツノオトシゴとト音記号が一つになったロゴが泳ぐ
+   PICTURE: 深い海の帯に、ト音記号の形をしたタツノオトシゴと泡と月
+   COLOUR/TYPE: 深い海色・白・珊瑚色の差し色 / Unbounded + Zen Kaku Gothic New
+   LAYOUT: ヒーロー → 活動ごとの帯（写真・音楽・本・映像・研究）→ 連絡先 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#071c22);--ink:light-dark(#0b2a33,#e6f2f2);--sea:#0d4a57;--deep:#072f38;--coral:#ff6a55;--mute:light-dark(#5b7177,#9db6ba);--line:light-dark(#dbe6e8,#1d3c44);--card:light-dark(#f3f8f8,#0c2830)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "Zen Kaku Gothic New",system-ui,sans-serif;overflow-x:clip}
+h1,h2,.logo{font-family:Unbounded,"Zen Kaku Gothic New",sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,4vw,36px);font-weight:700}
+a{color:inherit}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.ja{color:var(--mute);font-size:14px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+html:not([data-lang=en]) .e,html[data-lang=en] .j{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="logo"><img src="logo.png" alt="TONE COMPANY"></div>
-<h1>TONE COMPANY</h1>
-<p>ただいま準備中です。</p>
-<p>Coming soon.</p>
-</div>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--deep);color:#e9f6f5}
+nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;padding:10px max(5vw,16px)}
+nav .logo{font-size:15px;font-weight:700;letter-spacing:.02em;margin-right:auto;text-decoration:none}
+nav .links{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:14px}
+nav .links a{text-decoration:none;padding:8px 0;opacity:.85}
+nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--coral)}
+</style>
+<nav><div class="wrap">
+  <a class="logo" href="#top"><img src="logo.png" alt="" style="height:26px;width:auto;vertical-align:middle;margin-right:8px;background:#eef8f6;border-radius:50%;padding:2px 6px">TONE COMPANY</a>
+  <div class="links">
+    <a href="#music">Music</a><a href="#photo">Photo</a><a href="#books">Books</a><a href="#video">Video</a><a href="#academic">Academic</a><a href="#contact">Contact</a>
+    <button type="button" id="langbtn" style="min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #5fc1c4;background:transparent;color:#e9f6f5;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><span class="j">English</span><span class="e">日本語</span></button>
+  </div>
+</div></nav>
+
+<style>
+.hero{background:linear-gradient(180deg,#0d4a57 0%,#072f38 100%);color:#eaf6f5;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;min-height:clamp(300px,44vh,460px)}
+.hero h1{font-size:clamp(40px,7vw,76px);font-weight:700}
+.hero .kana{font-size:18px;margin:14px 0 22px;opacity:.85}
+.hero p{max-width:34em;margin:0 0 10px}
+.hero .sub{opacity:.75;font-size:14px}
+.art{position:relative;justify-self:end}
+.moon{background:#f4fbfa;border-radius:18px;padding:10px 14px;box-shadow:0 6px 24px rgba(0,0,0,.25)}
+.moon img{height:clamp(110px,14vw,170px);width:auto;display:block}
+.bubbles{display:none}
+.bub{animation:rise 9s linear infinite}
+@keyframes rise{from{transform:translateY(0);opacity:.0}15%{opacity:.7}to{transform:translateY(-260px);opacity:0}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) auto}.moon img{height:96px}.hero h1{font-size:clamp(34px,10vw,48px)}}
+</style>
+<header class="band hero" id="top"><div class="wrap">
+  <div>
+    <h1>TONE<br>COMPANY</h1>
+    <div class="kana">トヲンCOMPANY</div>
+    <p class="j">写真・音楽・言葉。ひとりのつくり手が、いくつもの名前で作品を届けています。</p>
+    <p class="j sub">Photography, music and words — one maker, many names.</p>
+    <p class="e">Photography, music and words — one maker, many names. Works by TONE TSUKITANI, released under several names.</p>
+  </div>
+  <div class="art">
+    <div class="moon"><img src="logo.png" alt="TONE COMPANY ロゴ（タツノオトシゴとト音記号）"></div>
+    <svg class="bubbles" viewBox="0 0 400 420" aria-hidden="true"><g fill="none" stroke="#bfe7e6" stroke-width="2">
+      <circle class="bub" cx="70" cy="380" r="6"/><circle class="bub" cx="46" cy="400" r="4" style="animation-delay:-3s"/><circle class="bub" cx="350" cy="390" r="7" style="animation-delay:-6s"/><circle class="bub" cx="330" cy="405" r="3" style="animation-delay:-1.5s"/></g></svg>
+  </div>
+</div></header>
+
+<style>
+.guide{background:var(--card);border-bottom:1px solid var(--line)}
+.gbox{max-width:760px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.gtitle{display:flex;align-items:center;gap:10px;font-weight:700}
+.gtitle .dot{width:34px;height:34px;border-radius:50%;background:var(--sea);color:#fff;display:grid;place-items:center;font-size:16px;flex:none}
+.log{display:flex;flex-direction:column;gap:10px;max-height:420px;overflow-y:auto;padding:4px 2px}
+.msg{max-width:88%;padding:12px 16px;border-radius:16px;font-size:16px;line-height:1.7}
+.msg.g{background:var(--bg);border:1px solid var(--line);border-top-left-radius:4px;align-self:flex-start}
+.msg.u{background:var(--sea);color:#fff;border-top-right-radius:4px;align-self:flex-end}
+.msg a{color:var(--coral);font-weight:700}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--sea);background:var(--bg);color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+.opt:hover,.opt:focus-visible{background:var(--coral);border-color:var(--coral);color:#fff;outline:none}
+</style>
+<section class="band guide" id="guide"><div class="gbox">
+  <div class="gtitle"><span class="dot" aria-hidden="true">竜</span><span><span class="j"><ruby>竜青号<rt>りゅうせいごう</rt></ruby>のご案内</span><span class="e">Your guide: Ryusei-go</span></span></div>
+  <div class="log" id="log" aria-live="polite"></div>
+  <div class="opts" id="opts"></div>
+</div></section>
+
+<style>
+.sec .head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;display:flex;flex-direction:column;gap:6px}
+.card h3{margin:0;font-size:18px;font-family:Unbounded,"Zen Kaku Gothic New",sans-serif;font-weight:500;line-height:1.2}
+.card .who{font-size:13px;color:var(--mute)}
+.card p{margin:0;font-size:15px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--sea);font-size:14px;font-weight:700;text-decoration:none;color:var(--ink)}
+:root:not([data-theme=light]) .btn{border-color:light-dark(var(--sea),#5fc1c4)}
+.btn:hover,.btn:focus-visible{background:var(--coral);border-color:var(--coral);color:#fff;outline:none}
+.btn.soon{border-style:dashed;opacity:.6;pointer-events:none}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.alt{background:var(--card)}
+.alt .card{background:var(--bg)}
+</style>
+
+<section class="band sec" id="music"><div class="wrap">
+<style>
+.grp{margin:0 0 44px}
+.grp-head{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr);gap:20px;align-items:end;margin-bottom:16px}
+.album{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;box-shadow:0 10px 26px rgba(0,0,0,.25);display:block}
+.grp-head h3{margin:0 0 4px;font-family:Unbounded,"Zen Kaku Gothic New",sans-serif;font-size:clamp(20px,3vw,28px);line-height:1.1}
+.grp-head .who{color:var(--mute);font-size:14px}
+.grp-head p{margin:8px 0 0;font-size:15px}
+.singles{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,96px),1fr));gap:8px}
+.singles figure{margin:0}
+.singles img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;display:block}
+.singles figcaption{font-size:12px;color:var(--mute);margin-top:3px;line-height:1.3}
+.slabel{font-size:13px;font-weight:700;color:var(--mute);margin:4px 0 8px}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:16px}
+.cover{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit}
+.cover img{width:100%;height:auto;border-radius:6px;box-shadow:0 8px 20px rgba(0,0,0,.2);display:block}
+.chk{display:inline-block;background:#ffe08a;color:#5a3d00;font-size:12px;font-weight:700;padding:2px 8px;border-radius:6px;margin:4px 0}
+.cover b{font-size:14px;line-height:1.3}.cover span.who{font-size:12px;color:var(--mute)}
+@media(max-width:600px){.grp-head{grid-template-columns:minmax(0,130px) minmax(0,1fr)}}
+</style>
+  <div class="head"><h2>Music</h2><span class="ja"><span class="j">音楽 — 作詞 AKIHIRO</span><span class="e">Music — lyrics by AKIHIRO</span></span></div>
+<div class="grp"><div class="grp-head"><a href="https://www.tunecore.co.jp/artists?id=1002984"><img class="album" src="img/gip_album.jpg" alt="GIP ROP"></a><div><h3>GIP ROP</h3><div class="who">Glam rock × hip-hop</div><p><span class="j">60〜70年代のロックの香り。最新作『THE MATCHBOX ALBUM』。</span><span class="e">The scent of 60s–70s rock. Latest: “THE MATCHBOX ALBUM”.</span></p><div class="btns"><a class="btn" href="https://www.tunecore.co.jp/artists?id=1002984">Listen</a></div></div></div><div class="slabel"><span class="j">シングル</span><span class="e">Singles</span></div><div class="singles"><figure><img src="img/gip_s00.jpg" alt=""><figcaption>オレンジムーン</figcaption></figure><figure><img src="img/gip_s01.jpg" alt=""><figcaption>カラクサ</figcaption></figure><figure><img src="img/gip_s02.jpg" alt=""><figcaption>クラッパーズ</figcaption></figure><figure><img src="img/gip_s03.jpg" alt=""><figcaption>ジッパーズ</figcaption></figure><figure><img src="img/gip_s04.jpg" alt=""><figcaption>トドカバクジラ</figcaption></figure><figure><img src="img/gip_s05.jpg" alt=""><figcaption>ナナコロビヤオキ</figcaption></figure><figure><img src="img/gip_s06.jpg" alt=""><figcaption>ナンデモコイヤ</figcaption></figure><figure><img src="img/gip_s07.jpg" alt=""><figcaption>モチョコット</figcaption></figure><figure><img src="img/gip_s08.jpg" alt=""><figcaption>ヤカン</figcaption></figure><figure><img src="img/gip_s09.jpg" alt=""><figcaption>アシタニシヨ</figcaption></figure><figure><img src="img/gip_s10.jpg" alt=""><figcaption>リブート</figcaption></figure><figure><img src="img/gip_s11.jpg" alt=""><figcaption>シードソング</figcaption></figure><figure><img src="img/gip_s12.jpg" alt=""><figcaption>キドクスルー</figcaption></figure><figure><img src="img/gip_s13.jpg" alt=""><figcaption>ハンギングオン</figcaption></figure></div></div><div class="grp"><div class="grp-head"><a href="https://www.tunecore.co.jp/artists?id=1045888"><img class="album" src="img/sid_album3.jpg" alt="SONIC INSPIRED DRIVERS"></a><div><h3>SONIC INSPIRED DRIVERS</h3><div class="who">Jazz / Fusion ensemble</div><p><span class="j">大編成のサウンド。4枚目『ON THE RISE』準備中。</span><span class="e">A big-band sound. Fourth album “ON THE RISE” on the way.</span></p><div class="btns"><a class="btn" href="https://www.tunecore.co.jp/artists?id=1045888">Listen</a></div></div></div><div class="slabel"><span class="j">シングル</span><span class="e">Singles</span></div><div class="singles"><figure><img src="img/sid_s00.jpg" alt=""><figcaption>DRIFTING</figcaption></figure><figure><img src="img/sid_s01.jpg" alt=""><figcaption>SUN LIFE</figcaption></figure><figure><img src="img/sid_s02.jpg" alt=""><figcaption>D SEES</figcaption></figure><figure><img src="img/sid_s03.jpg" alt=""><figcaption>HEY MOM, HEY DAD</figcaption></figure><figure><img src="img/sid_s04.jpg" alt=""><figcaption>CHEERS TO ME</figcaption></figure><figure><img src="img/sid_s05.jpg" alt=""><figcaption>BRUNCH</figcaption></figure><figure><img src="img/sid_s06.jpg" alt=""><figcaption>FAM TIES</figcaption></figure><figure><img src="img/sid_s07.jpg" alt=""><figcaption>SPACEWALK</figcaption></figure><figure><img src="img/sid_s08.jpg" alt=""><figcaption>SMILING</figcaption></figure><figure><img src="img/sid_s09.jpg" alt=""><figcaption>LATCHKEY DAYS</figcaption></figure><figure><img src="img/sid_s10.jpg" alt=""><figcaption>KONPEITOU</figcaption></figure><figure><img src="img/sid_s11.jpg" alt=""><figcaption>MIDNIGHT CAROUSEL</figcaption></figure></div></div><div class="grp"><div class="grp-head"><a href="https://www.tunecore.co.jp/artists?id=1102750"><img class="album" src="img/qubies_aja.jpg" alt="QUBIES"></a><div><h3>QUBIES</h3><div class="who">Cubist lyrics</div><p><span class="j">言葉をイメージのモンタージュとして組む、キュビスムの歌。アルバム『AJA』。</span><span class="e">Cubist songs: words set as a montage of images. Album “AJA”.</span></p><div class="btns"><a class="btn" href="https://www.tunecore.co.jp/artists?id=1102750">Listen</a></div></div></div></div><div class="grp"><div class="grp-head"><a href="https://www.tunecore.co.jp/artists?id=1000175"><img class="album" src="img/kis_2.jpg" alt="きすりっぷ"></a><div><h3>きすりっぷ</h3><div class="who">Kisslip · City pop</div><p><span class="j">シティポップの混声グループ。アルバム『かぬれぬぅん』。</span><span class="e">A mixed-voice city pop group. Album “かぬれぬぅん”.</span></p><div class="btns"><a class="btn" href="https://www.tunecore.co.jp/artists?id=1000175">Listen</a></div></div></div><div class="slabel"><span class="j">月谷トヲンとの共作</span><span class="e">With TONE TSUKITANI</span></div><div class="singles"><figure><img src="img/kis_0.jpg" alt=""><figcaption>くりすますぷれぜんと</figcaption></figure><figure><img src="img/kis_1.jpg" alt=""><figcaption>昭和かよ！</figcaption></figure></div></div><div class="grp"><div class="grp-head"><a href="https://www.tunecore.co.jp/artists?id=957540"><img class="album" src="img/tone_06.jpg" alt="月谷トヲン"></a><div><h3>月谷トヲン</h3><div class="who">TONE TSUKITANI</div><p><span class="j">本人名義の作品。父と家族をめぐる『DAD WORLD SONGS』、『GREEN PEPPER WORD SONGS』の各シリーズなど。</span><span class="e">Releases under his own name, including the “DAD WORLD SONGS” and “GREEN PEPPER WORD SONGS” series.</span></p><div class="btns"><a class="btn" href="https://www.tunecore.co.jp/artists?id=957540">Listen</a></div></div></div><div class="slabel"><span class="j">アルバム</span><span class="e">Albums</span></div><div class="singles"><figure><img src="img/tone_06.jpg" alt=""><figcaption>DAD WORLD SONGS 1</figcaption></figure><figure><img src="img/tone_07.jpg" alt=""><figcaption>DAD WORLD SONGS 2</figcaption></figure><figure><img src="img/tone_08.jpg" alt=""><figcaption>DAD WORLD SONGS 3</figcaption></figure><figure><img src="img/tone_03.jpg" alt=""><figcaption>GREEN PEPPER WORD SONGS 1</figcaption></figure><figure><img src="img/tone_04.jpg" alt=""><figcaption>GREEN PEPPER WORD SONGS 2</figcaption></figure><figure><img src="img/tone_05.jpg" alt=""><figcaption>GREEN PEPPER WORD SONGS 3</figcaption></figure><figure><img src="img/tone_00.jpg" alt=""><figcaption>MEDIUM RARE</figcaption></figure><figure><img src="img/tone_02.jpg" alt=""><figcaption>WELL DONE</figcaption></figure><figure><img src="img/tone_01.jpg" alt=""><figcaption>WAITRESSES</figcaption></figure><figure><img src="img/tone_09.jpg" alt=""><figcaption>SPOON SONGS</figcaption></figure><figure><img src="img/tone_10.jpg" alt=""><figcaption>COUNTDOWN11</figcaption></figure><figure><img src="img/tone_11.jpg" alt=""><figcaption>COMIC BARTENDER</figcaption></figure></div></div>
+</div></section>
+
+<section class="band sec alt" id="photo"><div class="wrap">
+  <div class="head"><h2>Photo</h2><span class="ja"><span class="j">写真 — 月谷トヲン / TONE TSUKITANI</span><span class="e">Photography by TONE TSUKITANI</span></span></div>
+  <div class="covers"><a class="cover" href="https://www.amazon.co.jp/s?k=%E6%9C%88%E8%B0%B7%E3%83%88%E3%83%B2%E3%83%B3&amp;i=digital-text"><img src="img/book_minimal.jpg" alt="MINIMALISM PHOTO COLLECTION"><b>MINIMALISM PHOTO COLLECTION</b><span class="who">TONE TSUKITANI</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=%E6%9C%88%E8%B0%B7%E3%83%88%E3%83%B2%E3%83%B3&amp;i=digital-text"><img src="img/book_bw.jpg" alt="B&amp;W MINIMALISM PHOTO COLLECTION"><b>B&amp;W MINIMALISM PHOTO COLLECTION</b><span class="who">TONE TSUKITANI</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=%E6%9C%88%E8%B0%B7%E3%83%88%E3%83%B2%E3%83%B3&amp;i=digital-text"><img src="img/book_abstract.jpg" alt="ABSTRACT PHOTO COLLECTION"><b>ABSTRACT PHOTO COLLECTION</b><span class="who">TONE TSUKITANI</span></a></div>
+  <div class="grid" style="margin-top:20px"><div class="card"><h3>Facebook</h3><div class="who">TONE TSUKITANI</div><p><span class="j">写真の新作はFacebookで発表しています。</span><span class="e">New photographs are posted on Facebook first.</span></p><div class="btns"><a class="btn" href="https://www.facebook.com/share/19tky9Cj78/">Facebook</a></div></div></div>
+</div></section>
+
+<section class="band sec" id="books"><div class="wrap">
+  <div class="head"><h2>Books</h2><span class="ja"><span class="j">本 — 詞・エッセイ・小説・詩</span><span class="e">Lyrics, essays, fiction and poetry</span></span></div>
+  <div class="covers" style="margin-bottom:24px"><a class="cover" href="https://www.amazon.co.jp/s?k=AJA+BY+QUBIES&amp;i=digital-text"><img src="img/book_aja.jpg" alt="AJA BY QUBIES"><b>AJA BY QUBIES</b><span class="who">AKIHIRO</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=%E7%A7%8B%E3%81%B2%E3%82%8D%E3%81%97&amp;i=digital-text"><img src="img/book_kussetsu.jpg" alt="百億光年の屈折"><b>百億光年の屈折</b><span class="who">秋ひろし</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=%E7%A7%8B%E3%81%B2%E3%82%8D%E3%81%97&amp;i=digital-text"><img src="img/book_aki1.jpg" alt="夫婦のオートファジー"><b>夫婦のオートファジー</b><span class="who">秋ひろし</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=%E7%A7%8B%E3%81%B2%E3%82%8D%E3%81%97&amp;i=digital-text"><img src="img/book_komejirushi.jpg" alt="うちのコメジルシ"><b>うちのコメジルシ</b><span class="who">秋ひろし</span></a><a class="cover" href="https://www.amazon.co.jp/s?k=SELENE+SOSHIJI+IYASAKA&amp;i=digital-text"><img src="img/book_selene.jpg" alt="SELENE"><b>SELENE</b><span class="who">弥栄そしじ / SOSHIJI IYASAKA</span></a></div>
+  <div class="grid">
+    <div class="card"><h3><span class="j">作詞作品集</span><span class="e">Lyrics</span></h3><div class="who">AKIHIRO · Kindle</div><p><span class="j">『AJA BY QUBIES』。1ページ1曲、曲へのリンク付き。</span><span class="e">“AJA BY QUBIES” — one song per page, each linked to the recording.</span></p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/s?k=AJA+BY+QUBIES&amp;i=digital-text">Amazon</a></div></div>
+    <div class="card"><h3><span class="j">エッセイ</span><span class="e">Essays</span></h3><div class="who"><span class="j">秋ひろし</span><span class="e">秋ひろし</span></div><p><span class="j">『AIハラ』『うちのコメジルシ』『百億光年の屈折』など。</span><span class="e">Short essays on everyday life and making things.</span></p><div class="btns"><a class="btn" href="https://www.amazon.co.jp/s?k=%E7%A7%8B%E3%81%B2%E3%82%8D%E3%81%97&amp;i=digital-text">Amazon</a></div></div>
+    <div class="card"><h3><span class="j">小説</span><span class="e">Fiction</span></h3><div class="who"><span class="j">月谷十音</span><span class="e">月谷十音</span></div><p><span class="j">純文学の小説。</span><span class="e">Literary fiction.</span></p><div class="btns"><a class="btn soon" href="#"><span class="j">準備中</span><span class="e">Coming soon</span></a></div></div>
+    <div class="card"><h3><span class="j">未来小説・詩</span><span class="e">Future fiction &amp; poetry</span></h3><div class="who"><span class="j">弥栄そしじ</span><span class="e">Sosoji Iyasaka</span></div><p><span class="j">未来小説と現代詩。海外向けに翻訳した作品も。</span><span class="e">Future fiction and poems, some translated for readers abroad.</span></p><div class="btns"><a class="btn soon" href="#"><span class="j">準備中</span><span class="e">Coming soon</span></a></div></div>
+    <div class="card"><h3><span class="j">詩と絵</span><span class="e">Poems &amp; pictures</span></h3><div class="who"><span class="j">ほのりやっぽ</span><span class="e">Honori Yappo</span></div><p><span class="j">詩と絵を組み合わせた作品。</span><span class="e">Poems paired with pictures.</span></p><div class="btns"><a class="btn soon" href="#"><span class="j">準備中</span><span class="e">Coming soon</span></a></div></div>
+  </div>
+</div></section>
+
+<section class="band sec alt" id="video"><div class="wrap">
+  <div class="head"><h2>Video</h2><span class="ja"><span class="j">映像 — これから増やしていく予定です</span><span class="e">More videos are on the way</span></span></div>
+  <div class="grid">
+    <div class="card"><h3>Surfin' Jukebox</h3><div class="who">Music video</div><p><span class="j">嵐の夜のバーで、ターコイズのコインをジュークボックスに入れると、レコードの中の小さな世界で2人の物語が始まる。初めてのミュージックビデオ（SONIC INSPIRED DRIVERS「JUKE」）。</span><span class="e">On a stormy night, a turquoise coin goes into a jukebox — and a love story begins in the tiny world inside the record. The first music video (SONIC INSPIRED DRIVERS, “JUKE”).</span></p><div class="btns"><a class="btn" href="https://www.facebook.com/share/19tky9Cj78/"><span class="j">Facebookで観る</span><span class="e">Watch on Facebook</span></a><a class="btn" href="https://music.youtube.com/watch?v=jYFc512vwnc"><span class="j">曲を聴く（JUKE）</span><span class="e">Listen (JUKE)</span></a></div></div>
+  </div>
+</div></section>
+
+<section class="band sec" id="academic"><div class="wrap">
+  <div class="head"><h2>Academic</h2><span class="ja"><span class="j">研究・論文</span><span class="e">Research papers</span></span></div>
+  <div class="grid">
+    <div class="card"><h3>Papers</h3><div class="who">ORCID 0009-0005-3949-3898</div><p><span class="j">Zenodoで公開している論文の一覧（素数・π・テロメア、オルガノイドと植物の足場ほか）。</span><span class="e">Papers published on Zenodo — primes, π and telomeres; organoids on plant scaffolds; and more.</span></p><div class="btns"><a class="btn" href="https://orcid.org/0009-0005-3949-3898">ORCID</a><a class="btn" href="https://doi.org/10.5281/zenodo.19551137">Paper 1</a><a class="btn" href="https://doi.org/10.5281/zenodo.20470305">Paper 2</a></div></div>
+  </div>
+  <p class="note"><span class="j">点線のボタンはリンク準備中です。</span><span class="e">Dashed buttons are links still being prepared.</span></p>
+</div></section>
+
+<style>
+.contact{background:var(--deep);color:#e9f6f5}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
+.contact p{margin:10px 0 0;opacity:.85}
+.mail{font-size:clamp(18px,2.4vw,24px);font-weight:700;word-break:break-all}
+footer{background:#041e24;color:#9db6ba;font-size:13px;padding:18px max(5vw,16px);text-align:center}
+@media(max-width:700px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band contact" id="contact"><div class="wrap">
+  <div><h2>Contact</h2><p><span class="j">お仕事のご依頼・お問い合わせは、FacebookのMessengerからお気軽にご連絡ください。</span><span class="e">For work and enquiries, please send a message on Facebook Messenger.</span></p></div>
+  <div><a class="btn" id="msgr" href="https://www.facebook.com/share/19tky9Cj78/" style="color:#e9f6f5;border-color:#5fc1c4"><span class="j">Messengerで連絡する</span><span class="e">Message on Messenger</span></a></div>
+</div></section>
+<footer>© 2026 TONE COMPANY / トヲンCOMPANY</footer>
+
+<script>
+{
+const T='https://www.tunecore.co.jp/artists?id=';
+const S={
+  start:{say:'ようこそ、TONE COMPANYへ。案内役の竜青号（りゅうせいごう）です。いつか小説に登場する、月谷トヲン本人の愛車の名前です。月谷トヲンは、写真・音楽・言葉と、いくつもの名前で作品を作っています。どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video'],['研究','academic']]},
+  menu:{say:'ほかに、どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video'],['研究','academic']]},
+  music:{say:'音楽は、作詞AKIHIROの言葉に、名義ごとに違う音を付けて配信しています。同じ詞が、ロックにもジャズにもなるのが特徴です。どのグループを紹介しましょうか？',opts:[['GIP ROP','gip'],['SONIC INSPIRED DRIVERS','sid'],['QUBIES','qub'],['きすりっぷ','kis'],['最初に戻る','menu']]},
+  gip:{say:'GIP ROPは、60〜70年代のロックの香りとヒップホップを混ぜたグループです。最新作はアルバム『THE MATCHBOX ALBUM』。<a href="'+T+'1002984">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
+  sid:{say:'SONIC INSPIRED DRIVERSは、ジャズ／フュージョンの大編成サウンド。これまでで一番よく聴かれている名義です。<a href="'+T+'1045888">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
+  qub:{say:'QUBIESは、言葉をイメージのモンタージュとして組む「キュビスムの歌」。一つの言葉に、いくつもの意味が同時に響きます。<a href="'+T+'1102750">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
+  kis:{say:'きすりっぷは、シティポップの混声グループです。<a href="'+T+'1000175">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
+  photo:{say:'写真は、構図だけで語るミニマリズムが中心です。カラー、モノクロ、横長の写真を大きく見せるシリーズなどを、Kindleの写真集で発表しています。',opts:[['写真集を見る','#photo'],['最初に戻る','menu']]},
+  books:{say:'本は、作詞集・エッセイ・小説・詩と、名前を使い分けて書いています。作詞集はAKIHIRO、エッセイは秋ひろしです。',opts:[['本の一覧へ','#books'],['最初に戻る','menu']]},
+  video:{say:'映像はまだ始まったばかりで、これから増やしていく予定です。第一弾は、レコードの上を小さな人形のサーファーが波乗りするミュージックビデオ「Surfin\' Jukebox」。Facebookで公開しています。',opts:[['音楽を聴いてみる','music'],['最初に戻る','menu']]},
+  academic:{say:'研究では、素数・π・テロメアの関係や、植物を足場にしたオルガノイドの仮説などを、論文として公開しています。',opts:[['論文の一覧へ','#academic'],['最初に戻る','menu']]}
+};
+const M=[['Music','music'],['Photography','photo'],['Books','books'],['Video','video'],['Research','academic']];
+const E={
+  start:{say:'Welcome to TONE COMPANY. I am Ryusei-go, your guide — named after TONE TSUKITANI\'s own car, which will one day appear in his novels. He makes photographs, music and words under several names. What would you like to see?',opts:M},
+  menu:{say:'What else would you like to see?',opts:M},
+  music:{say:'Lyricist AKIHIRO writes the words; each project gives them a different sound. The same lyric can become rock or jazz. Which group shall I introduce?',opts:[['GIP ROP','gip'],['SONIC INSPIRED DRIVERS','sid'],['QUBIES','qub'],['Kisslips','kis'],['Back to start','menu']]},
+  gip:{say:'GIP ROP mixes the scent of 60s–70s rock with hip-hop. Latest: the album “THE MATCHBOX ALBUM”. <a href="'+T+'1002984">Listen</a>',opts:[['Other groups','music'],['Back to start','menu']]},
+  sid:{say:'SONIC INSPIRED DRIVERS is a jazz / fusion big-band sound — the most-listened of all the projects. <a href="'+T+'1045888">Listen</a>',opts:[['Other groups','music'],['Back to start','menu']]},
+  qub:{say:'QUBIES makes “cubist songs”: words set as a montage of images, so several meanings sound at once. <a href="'+T+'1102750">Listen</a>',opts:[['Other groups','music'],['Back to start','menu']]},
+  kis:{say:'Kisslips (きすりっぷ) is a mixed-voice city pop group. <a href="'+T+'1000175">Listen</a>',opts:[['Other groups','music'],['Back to start','menu']]},
+  photo:{say:'The photographs are mostly minimalist — composition doing all the talking. Color, black-and-white and wide-format series are published as Kindle photo books.',opts:[['See the photo books','#photo'],['Back to start','menu']]},
+  books:{say:'Lyrics, essays, fiction and poetry, each written under its own name. The lyrics book is by AKIHIRO.',opts:[['See the books','#books'],['Back to start','menu']]},
+  video:{say:'Video has only just begun, and more is on the way. The first is “Surfin\' Jukebox”, a music video in which a tiny toy surfer rides a spinning record. Now showing on Facebook.',opts:[['Listen to the music','music'],['Back to start','menu']]},
+  academic:{say:'Research papers on primes, π and telomeres, and a hypothesis about growing organoids on plant scaffolds, among others.',opts:[['See the papers','#academic'],['Back to start','menu']]}
+};
+const log=document.getElementById('log'),opts=document.getElementById('opts');
+let L='ja';try{if(localStorage.getItem('tc-lang')==='en')L='en'}catch(e){}
+const D=()=>L==='en'?E:S;
+const add=(h,c)=>{const d=document.createElement('div');d.className='msg '+c;if(c==='u')d.textContent=h;else d.innerHTML=h;log.appendChild(d);log.scrollTop=log.scrollHeight};
+const go=k=>{const s=D()[k];add(s.say,'g');opts.innerHTML='';s.opts.forEach(([l,t])=>{const b=document.createElement('button');b.className='opt';b.type='button';b.textContent=l;b.addEventListener('click',()=>{add(l,'u');if(t[0]==='#'){document.querySelector(t).scrollIntoView();go('menu')}else go(t)});opts.appendChild(b)})};
+const setL=l=>{L=l;document.documentElement.dataset.lang=l;document.documentElement.lang=l;try{localStorage.setItem('tc-lang',l)}catch(e){}log.innerHTML='';go('start')};
+document.getElementById('langbtn').addEventListener('click',()=>setL(L==='en'?'ja':'en'));
+setL(L);
+}
+</script>
+
 </body>
 </html>
