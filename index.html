@@ -40,7 +40,7 @@ nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--coral)}
 <nav><div class="wrap">
   <a class="logo" href="#top"><img src="logo.png" alt="" style="height:26px;width:auto;vertical-align:middle;margin-right:8px;background:#eef8f6;border-radius:50%;padding:2px 6px">TONE COMPANY</a>
   <div class="links">
-    <a href="#music">Music</a><a href="#photo">Photo</a><a href="#books">Books</a><a href="#video">Video</a><a href="#academic">Academic</a><a href="#contact">Contact</a>
+    <a href="#music">Music</a><a href="#photo">Photo</a><a href="#books">Books</a><a href="#video">Video</a><a href="#contact">Contact</a>
     <button type="button" id="langbtn" style="min-height:36px;padding:0 12px;border-radius:999px;border:1.5px solid #5fc1c4;background:transparent;color:#e9f6f5;font:inherit;font-size:13px;font-weight:700;cursor:pointer"><span class="j">English</span><span class="e">日本語</span></button>
   </div>
 </div></nav>
@@ -160,14 +160,6 @@ nav .links a:hover,nav .links a:focus-visible{opacity:1;color:var(--coral)}
   </div>
 </div></section>
 
-<section class="band sec" id="academic"><div class="wrap">
-  <div class="head"><h2>Academic</h2><span class="ja"><span class="j">研究・論文</span><span class="e">Research papers</span></span></div>
-  <div class="grid">
-    <div class="card"><h3>Papers</h3><div class="who">ORCID 0009-0005-3949-3898</div><p><span class="j">Zenodoで公開している論文の一覧（素数・π・テロメア、オルガノイドと植物の足場ほか）。</span><span class="e">Papers published on Zenodo — primes, π and telomeres; organoids on plant scaffolds; and more.</span></p><div class="btns"><a class="btn" href="https://orcid.org/0009-0005-3949-3898">ORCID</a><a class="btn" href="https://doi.org/10.5281/zenodo.19551137">Paper 1</a><a class="btn" href="https://doi.org/10.5281/zenodo.20470305">Paper 2</a></div></div>
-  </div>
-  <p class="note"><span class="j">点線のボタンはリンク準備中です。</span><span class="e">Dashed buttons are links still being prepared.</span></p>
-</div></section>
-
 <style>
 .contact{background:var(--deep);color:#e9f6f5}
 .contact .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:end}
@@ -186,8 +178,8 @@ footer{background:#041e24;color:#9db6ba;font-size:13px;padding:18px max(5vw,16px
 {
 const T='https://www.tunecore.co.jp/artists?id=';
 const S={
-  start:{say:'ようこそ、TONE COMPANYへ。案内役の竜青号（りゅうせいごう）です。いつか小説に登場する、月谷トヲン本人の愛車の名前です。月谷トヲンは、写真・音楽・言葉と、いくつもの名前で作品を作っています。どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video'],['研究','academic']]},
-  menu:{say:'ほかに、どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video'],['研究','academic']]},
+  start:{say:'ようこそ、TONE COMPANYへ。案内役の竜青号（りゅうせいごう）です。いつか小説に登場する、月谷トヲン本人の愛車の名前です。月谷トヲンは、写真・音楽・言葉と、いくつもの名前で作品を作っています。どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video']]},
+  menu:{say:'ほかに、どれを見てみたいですか？',opts:[['音楽','music'],['写真','photo'],['本','books'],['映像','video']]},
   music:{say:'音楽は、作詞AKIHIROの言葉に、名義ごとに違う音を付けて配信しています。同じ詞が、ロックにもジャズにもなるのが特徴です。どのグループを紹介しましょうか？',opts:[['GIP ROP','gip'],['SONIC INSPIRED DRIVERS','sid'],['QUBIES','qub'],['きすりっぷ','kis'],['最初に戻る','menu']]},
   gip:{say:'GIP ROPは、60〜70年代のロックの香りとヒップホップを混ぜたグループです。最新作はアルバム『THE MATCHBOX ALBUM』。<a href="'+T+'1002984">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
   sid:{say:'SONIC INSPIRED DRIVERSは、ジャズ／フュージョンの大編成サウンド。これまでで一番よく聴かれている名義です。<a href="'+T+'1045888">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
@@ -195,10 +187,9 @@ const S={
   kis:{say:'きすりっぷは、シティポップの混声グループです。<a href="'+T+'1000175">曲を聴く</a>',opts:[['ほかのグループ','music'],['最初に戻る','menu']]},
   photo:{say:'写真は、構図だけで語るミニマリズムが中心です。カラー、モノクロ、横長の写真を大きく見せるシリーズなどを、Kindleの写真集で発表しています。',opts:[['写真集を見る','#photo'],['最初に戻る','menu']]},
   books:{say:'本は、作詞集・エッセイ・小説・詩と、名前を使い分けて書いています。作詞集はAKIHIRO、エッセイは秋ひろしです。',opts:[['本の一覧へ','#books'],['最初に戻る','menu']]},
-  video:{say:'映像はまだ始まったばかりで、これから増やしていく予定です。第一弾は、レコードの上を小さな人形のサーファーが波乗りするミュージックビデオ「Surfin\' Jukebox」。Facebookで公開しています。<a href="https://www.facebook.com/share/v/1cwHmz6BV2/">MVを観る</a>',opts:[['音楽を聴いてみる','music'],['最初に戻る','menu']]},
-  academic:{say:'研究では、素数・π・テロメアの関係や、植物を足場にしたオルガノイドの仮説などを、論文として公開しています。',opts:[['論文の一覧へ','#academic'],['最初に戻る','menu']]}
+  video:{say:'映像はまだ始まったばかりで、これから増やしていく予定です。第一弾は、レコードの上を小さな人形のサーファーが波乗りするミュージックビデオ「Surfin\' Jukebox」。Facebookで公開しています。<a href="https://www.facebook.com/share/v/1cwHmz6BV2/">MVを観る</a>',opts:[['音楽を聴いてみる','music'],['最初に戻る','menu']]}
 };
-const M=[['Music','music'],['Photography','photo'],['Books','books'],['Video','video'],['Research','academic']];
+const M=[['Music','music'],['Photography','photo'],['Books','books'],['Video','video']];
 const E={
   start:{say:'Welcome to TONE COMPANY. I am Ryusei-go, your guide — named after TONE TSUKITANI\'s own car, which will one day appear in his novels. He makes photographs, music and words under several names. What would you like to see?',opts:M},
   menu:{say:'What else would you like to see?',opts:M},
@@ -209,8 +200,7 @@ const E={
   kis:{say:'Kisslips (きすりっぷ) is a mixed-voice city pop group. <a href="'+T+'1000175">Listen</a>',opts:[['Other groups','music'],['Back to start','menu']]},
   photo:{say:'The photographs are mostly minimalist — composition doing all the talking. Color, black-and-white and wide-format series are published as Kindle photo books.',opts:[['See the photo books','#photo'],['Back to start','menu']]},
   books:{say:'Lyrics, essays, fiction and poetry, each written under its own name. The lyrics book is by AKIHIRO.',opts:[['See the books','#books'],['Back to start','menu']]},
-  video:{say:'Video has only just begun, and more is on the way. The first is “Surfin\' Jukebox”, a music video in which a tiny toy surfer rides a spinning record. Now showing on Facebook. <a href="https://www.facebook.com/share/v/1cwHmz6BV2/">Watch the video</a>',opts:[['Listen to the music','music'],['Back to start','menu']]},
-  academic:{say:'Research papers on primes, π and telomeres, and a hypothesis about growing organoids on plant scaffolds, among others.',opts:[['See the papers','#academic'],['Back to start','menu']]}
+  video:{say:'Video has only just begun, and more is on the way. The first is “Surfin\' Jukebox”, a music video in which a tiny toy surfer rides a spinning record. Now showing on Facebook. <a href="https://www.facebook.com/share/v/1cwHmz6BV2/">Watch the video</a>',opts:[['Listen to the music','music'],['Back to start','menu']]}
 };
 const log=document.getElementById('log'),opts=document.getElementById('opts');
 let L='ja';try{if(localStorage.getItem('tc-lang')==='en')L='en'}catch(e){}
